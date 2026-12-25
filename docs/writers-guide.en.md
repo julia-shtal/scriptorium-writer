@@ -39,6 +39,27 @@ It's a normal folder, not a locked-away database inside the app. You can:
 - sync it through OneDrive, Dropbox, Google Drive, or anything similar;
 - open it in File Explorer and see what's inside (one file per chapter).
 
+## Notes for your story
+
+**Notes** holds everything you need to remember about the book. It has five tabs:
+
+- **Characters** — cards. **Show more** opens a long text.
+- **Locations** — postcards. Tap one to turn it over: the back has the description, sounds
+  and smells, and chapter numbers.
+- **World** — a cabinet of curiosities for the objects that matter, and a list of
+  **Laws and customs** under it. An entry can move to a shelf or back.
+- **Timeline** — events, and a thread for every character. A thread runs through the events
+  the character takes part in. **As it happened** shows the order of the story itself,
+  **As it is told** the order of the chapters.
+- **Scratch** — free text for everything else.
+
+Press **add** for a new entry. To change a card or an event, tap it; a postcard and an
+object have an **Edit** button. The pictures for places and objects are built into the app.
+Everything saves itself as you type.
+
+Unlike chapters, notes have no version history: a deleted entry can't be brought back, which
+is why **Delete** needs a second tap.
+
 ## Moving the library between devices
 
 1. On the first device, open **Settings** and press **Export library**. You get one
@@ -63,6 +84,9 @@ Nothing is written yet — the app first shows what is in the archive, story by 
 last changed, and if your copy on this device is newer than the one in the archive, the
 app warns you before you choose **Replace**. If a chapter's file is
 missing from the archive, the app offers to restore it from version history afterwards.
+
+Update the app on both devices first. A story whose notes were changed in version 1.8 or
+later will not import into an older version.
 
 Settings (language, library location and the like) do not travel with the archive —
 each device keeps its own.

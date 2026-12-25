@@ -79,6 +79,7 @@ a full disk, or closing the laptop mid-save can never corrupt what you already w
 | **Footnotes** | Inline footnotes with `[N]` markers auto-numbered by document order — hover to read, select to edit; lossless round-trip. |
 | **Offline spellcheck (RU + EN)** | Simultaneous RU + EN Chromium spellcheck from bundled dictionaries, with suggestions and add-to-dictionary — no network. |
 | **Navigation & views** | Sidebar router: Editor, Chapters (drag-to-reorder), Story info, Notes, Search, Statistics, Library, Settings. |
+| **Notes** | A per-story codex in tabs: character cards, locations as postcards, a cabinet of curiosities plus laws and customs, and a timeline of character threads — with 30 built-in watercolor pictures. |
 | **Cleanup wand** | Text-cleanup rules (spacing, punctuation, `-`→`—`, quotes→«…») applied as one undoable transaction behind a preview. |
 | **Find & Replace** | Non-modal bar with live highlighting, case-sensitive and whole-word toggles, and a single-transaction Replace-all. |
 | **Full-text search** | Read-only sweep of every chapter and every notes section for a phrase, with hit counts, snippets, and jump-to-match. |
