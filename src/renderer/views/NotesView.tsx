@@ -4,8 +4,9 @@ import { useNotesStore } from '@renderer/store/notesStore'
 import { useUiStore } from '@renderer/store/uiStore'
 import { useT } from '@renderer/i18n/useT'
 import type { NoteSection } from '@renderer/search/searchStory'
-import { CardSection } from './notes/CardSection'
+import { CharactersSection } from './notes/CharactersSection'
 import { LocationsSection } from './notes/LocationsSection'
+import { TimelineSection } from './notes/TimelineSection'
 import { WorldSection } from './notes/WorldSection'
 
 // Fixed Notes categories from the data model. The key is the persisted category key and
@@ -110,13 +111,15 @@ export function NotesView(): JSX.Element {
               update((n) => ({ ...n, scratch }))
             }}
           />
-        ) : // Keyed: an editor left open must not carry over to another section or story.
+        ) : // Keyed: an editor left open must not carry over to another story.
         section === 'locations' ? (
           <LocationsSection key={storyId} />
         ) : section === 'world' ? (
           <WorldSection key={storyId} />
+        ) : section === 'timeline' ? (
+          <TimelineSection key={storyId} />
         ) : (
-          <CardSection key={`${storyId}/${section}`} section={section} />
+          <CharactersSection key={storyId} />
         )}
       </div>
     </div>

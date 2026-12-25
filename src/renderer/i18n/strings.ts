@@ -246,7 +246,21 @@ export const ru = {
     rules: 'Законы и обычаи',
     rulesEmpty: 'Здесь живут правила вашего мира: законы, обычаи, всё, что не поставить на полку.',
     moveToCabinet: 'Переложить на полку',
-    moveToRules: 'Переложить в «Законы и обычаи»'
+    moveToRules: 'Переложить в «Законы и обычаи»',
+    // Timeline as threads: events are knots, characters are threads.
+    timelineEmpty:
+      'Событий пока нет. Добавьте первое и отметьте, кто в нём участвует: у каждого героя появится своя нить.',
+    orderLabel: 'Порядок событий',
+    asItHappened: 'Как было',
+    asItIsTold: 'Как рассказано',
+    when: 'Когда',
+    participants: 'Кто участвует',
+    noCharacters: 'Сначала добавьте героев на вкладке «Персонажи».',
+    toldIn: 'В какой главе рассказано',
+    moveEarlier: 'Раньше',
+    moveLater: 'Позже',
+    showThread: 'Показать нить',
+    hideThread: 'Скрыть нить'
   },
   // Built-in note pictures (views/notes/icons.ts), keyed by icon id.
   noteIcons: {
@@ -699,7 +713,20 @@ export const en: Dictionary = {
     rules: 'Laws and customs',
     rulesEmpty: 'The rules of your world live here: laws, customs, anything that fits no shelf.',
     moveToCabinet: 'Move to a shelf',
-    moveToRules: 'Move to “Laws and customs”'
+    moveToRules: 'Move to “Laws and customs”',
+    timelineEmpty:
+      'No events yet. Add the first one and mark who takes part: every character gets a thread.',
+    orderLabel: 'Order of events',
+    asItHappened: 'As it happened',
+    asItIsTold: 'As it is told',
+    when: 'When',
+    participants: 'Who takes part',
+    noCharacters: 'Add characters on the Characters tab first.',
+    toldIn: 'Told in chapter',
+    moveEarlier: 'Earlier',
+    moveLater: 'Later',
+    showThread: 'Show thread',
+    hideThread: 'Hide thread'
   },
   noteIcons: {
     tower: 'Lighthouse',

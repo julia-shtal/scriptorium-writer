@@ -50,7 +50,8 @@ The sidebar drives a view router keyed on `uiStore.activeView`:
 **WORK** (Editor, Chapters, Story info, Version history, Notes, Search, Statistics) and
 **GENERAL** (Library, Settings). Chapters supports native HTML5 drag-to-reorder (no dependency). Notes
 is a per-story codex, one tab per section (characters / locations / world / timeline + scratchpad).
-Characters and timeline are index cards, locations are postcards that turn over, and World is a
+Characters are index cards, locations are postcards that turn over, the timeline is a diagram with
+a thread per character (laid out in `threads.ts`; story order or chapter order), and World is a
 cabinet of objects plus a list of laws and customs (one persisted list, told apart by `kind`). One
 entry opens at a time in a shared editor (`views/notes/`). Pictures are built in and stored as
 `builtin:<id>`; an unknown id shows a default and is kept. `notesStore` is its

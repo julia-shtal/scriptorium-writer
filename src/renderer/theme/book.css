@@ -1389,14 +1389,14 @@ body {
   width: 100%;
   height: auto;
 }
-.chapter-picker {
+.note-chips {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
   max-height: 190px;
   overflow-y: auto;
 }
-.chapter-picker button {
+.note-chips button {
   min-height: 32px;
   padding: 3px 12px;
   font-family: var(--font-sans);
@@ -1408,7 +1408,7 @@ body {
   border-radius: 16px;
   cursor: pointer;
 }
-.chapter-picker button[aria-pressed='true'] {
+.note-chips button[aria-pressed='true'] {
   color: #fbf6ea;
   background: var(--ink-heading);
   border-color: var(--ink-heading);
@@ -1674,6 +1674,151 @@ body {
     border-left: none;
     border-top: 5px solid var(--accent);
     border-radius: 0 0 5px 5px;
+  }
+}
+
+/* Timeline: threads. */
+.order-switch {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.order-switch button,
+.threads-legend button {
+  min-height: 36px;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  color: var(--ink-nav);
+  background: none;
+  cursor: pointer;
+}
+.order-switch button {
+  padding: 0 16px;
+  border: 1px solid var(--accent);
+  border-radius: 22px;
+}
+.order-switch button[aria-pressed='true'] {
+  color: #fbf6ea;
+  background: var(--ink-heading);
+  border-color: var(--ink-heading);
+}
+.threads {
+  overflow-x: auto;
+  background: #fbf7ec;
+  border: 1px solid var(--sidebar-border);
+  border-radius: 6px;
+}
+.threads-canvas {
+  position: relative;
+}
+.threads-canvas > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.threads-canvas path,
+.threads-legend path {
+  fill: none;
+  stroke-width: 3.5;
+  stroke-linecap: round;
+}
+/* Zero-size anchor at the knot; the ring and the label hang off it, both tappable. */
+.thread-knot {
+  position: absolute;
+  width: 0;
+  height: 0;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+  transition: left 0.3s ease, top 0.3s ease;
+}
+.thread-knot::before {
+  content: '';
+  position: absolute;
+  top: -15px;
+  left: -15px;
+  width: 30px;
+  height: 30px;
+  box-sizing: border-box;
+  background: #fbf7ec;
+  border: 4px solid var(--accent);
+  border-radius: 50%;
+}
+.thread-knot:hover::before {
+  background: #f8e9c4;
+}
+.thread-knot[aria-pressed='true']::before {
+  background: var(--ink-heading);
+}
+.notes-view .thread-knot:focus-visible {
+  outline: none;
+}
+.thread-knot:focus-visible::before {
+  outline: 2px solid var(--ink-heading);
+  outline-offset: 2px;
+}
+.thread-knot-label {
+  position: absolute;
+  bottom: 15px;
+  left: -84px;
+  display: flex;
+  flex-direction: column;
+  width: 168px;
+  padding-bottom: 5px;
+  line-height: 1.2;
+  text-align: center;
+  overflow-wrap: anywhere;
+  /* A thread may pass behind the words. */
+  text-shadow: 0 0 3px #fbf7ec, 0 0 3px #fbf7ec, 0 0 4px #fbf7ec, 0 0 5px #fbf7ec, 0 0 6px #fbf7ec;
+}
+.thread-knot-label strong {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  font-size: 14px;
+  color: var(--ink-heading);
+}
+.thread-knot-label span {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  color: var(--ink-nav);
+}
+.threads-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+}
+.threads-legend button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 4px;
+  color: var(--ink);
+  border: none;
+}
+.threads-legend button[aria-pressed='false'] {
+  color: var(--ink-nav);
+  text-decoration: line-through;
+}
+.threads-legend button[aria-pressed='false'] svg {
+  opacity: 0.3;
+}
+.thread-move {
+  display: flex;
+  gap: 24px;
+}
+.note-link:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+@media (prefers-reduced-motion: reduce) {
+  .thread-knot {
+    transition: none;
   }
 }
 
@@ -2000,7 +2145,9 @@ fieldset.settings-field {
   .notes-add,
   .note-card-more,
   .note-link,
-  .chapter-picker button,
+  .note-chips button,
+  .order-switch button,
+  .threads-legend button,
   .note-delete,
   .note-done {
     min-height: var(--touch-target);

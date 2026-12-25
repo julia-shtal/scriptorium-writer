@@ -1,11 +1,6 @@
 import { Fragment, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import { useT } from '@renderer/i18n/useT'
-import { useNotesStore } from '@renderer/store/notesStore'
 import type { NoteEntry } from '@shared/types'
-import { EntryEditor } from './EntryEditor'
-import { NotesAddButton } from './NotesAddButton'
-import { useEntryEditing } from './useEntryEditing'
-import type { ListKey } from './entries'
 
 function NoteCard({ entry, onOpen }: { entry: NoteEntry; onOpen: () => void }): JSX.Element {
   const t = useT()
@@ -71,38 +66,5 @@ export function CardGrid<T extends NoteEntry>({
         )
       )}
     </div>
-  )
-}
-
-/** A notes section that is nothing but a grid of index cards. */
-export function CardSection({ section }: { section: ListKey }): JSX.Element {
-  const t = useT()
-  const entries = useNotesStore((s) => s.notes?.[section]) ?? []
-  const { editing, shown, open, add, change, close, remove } = useEntryEditing(section, entries)
-
-  return (
-    <>
-      <NotesAddButton label={t.notes.add} onClick={() => add()} />
-      {shown.length === 0 && <p className="notes-empty">{t.notes.empty}</p>}
-      <CardGrid
-        entries={shown}
-        editingId={editing?.id}
-        onOpen={open}
-        editor={
-          editing && (
-            <EntryEditor
-              key={editing.id}
-              entry={editing}
-              namePlaceholder={
-                section === 'characters' ? t.notes.namePlaceholder : t.notes.titlePlaceholder
-              }
-              onChange={change}
-              onClose={close}
-              onDelete={remove}
-            />
-          )
-        }
-      />
-    </>
   )
 }
