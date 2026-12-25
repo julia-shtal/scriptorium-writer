@@ -97,6 +97,7 @@ Scriptorium-Writer/               ← library root (libraryPath)
           2026-07-09T10-15-00-123Z.json   ← per-chapter snapshots (pruned to a cap)
       notes/
         notes.json
+        notes.v1.bak.json         ← one-time copy of schema-v1 notes, made before the first v2 write
   .trash/                         ← soft-deleted stories/chapters land here
   .import-tmp/                    ← library-import staging; transient, wiped at startup
 ```

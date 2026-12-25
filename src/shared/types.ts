@@ -109,12 +109,41 @@ export interface NoteEntry {
   body: string
 }
 
+/** Picture reference on a note entry. The `user:` prefix is reserved for uploads. */
+export type IconRef = `builtin:${string}`
+
+/*
+ * Section-specific entries (notes schema v2). Every added field is optional, so a v1
+ * entry is already a valid v2 entry. Links hold ids only and may dangle after a chapter
+ * or character is deleted: readers must skip an unknown id, never fail on it.
+ */
+export interface LocationEntry extends NoteEntry {
+  icon?: IconRef
+  /** One line of sounds and smells. */
+  senses?: string
+  chapterIds?: string[]
+}
+
+export interface ObjectEntry extends NoteEntry {
+  icon?: IconRef
+  /** Free text: whose hands the object passed through. */
+  owners?: string
+  chapterIds?: string[]
+}
+
+export interface EventEntry extends NoteEntry {
+  /** Free text, e.g. "year 12, spring". Never parsed: array order is the story order. */
+  when?: string
+  chapterId?: string
+  characterIds?: string[]
+}
+
 /** Per-story codex; kept flexible. */
 export interface Notes {
   characters: NoteEntry[]
-  locations: NoteEntry[]
-  world: NoteEntry[]
-  timeline: NoteEntry[]
+  locations: LocationEntry[]
+  world: ObjectEntry[]
+  timeline: EventEntry[]
   /** Free-form parked text. */
   scratch: string
   schemaVersion: number

@@ -269,6 +269,63 @@ describe('notes', () => {
     expect(reread.scratch).toBe('idea')
     expect(reread.characters[0].name).toBe('Franz')
   })
+
+  const v1 = {
+    characters: [{ id: 'c1', name: 'Franz', body: 'protagonist' }],
+    locations: [{ id: 'l1', name: 'Saltmarsh', body: 'floods every spring' }],
+    world: [{ id: 'w1', name: 'Brass key', body: '' }],
+    timeline: [{ id: 't1', name: 'The flood', body: 'year 0' }],
+    scratch: 'parked',
+    schemaVersion: 1
+  }
+  const withNotesFile = async (
+    content: unknown
+  ): Promise<{ svc: FileService; id: string; file: string; backup: string }> => {
+    const { svc, lib } = await makeService()
+    const { id } = await svc.createStory({ title: 'A' })
+    const file = layout.notesFile(lib, id)
+    await fsp.writeFile(file, JSON.stringify(content))
+    return { svc, id, file, backup: layout.notesV1Backup(lib, id) }
+  }
+
+  it('opens v1 notes with every entry intact and writes nothing on read', async () => {
+    const { svc, id, file, backup } = await withNotesFile(v1)
+    expect(await svc.readNotes(id)).toEqual(v1)
+    expect(await fsp.readFile(file, 'utf8')).toBe(JSON.stringify(v1))
+    expect(existsSync(backup)).toBe(false)
+  })
+
+  it('copies v1 notes aside once, before the first v2 write', async () => {
+    const { svc, id, file, backup } = await withNotesFile(v1)
+    const notes = await svc.readNotes(id)
+    await svc.saveNotes(id, { ...notes, scratch: 'first edit' })
+    await svc.saveNotes(id, { ...notes, scratch: 'second edit' })
+    expect(await fsp.readFile(backup, 'utf8')).toBe(JSON.stringify(v1))
+    expect(JSON.parse(await fsp.readFile(file, 'utf8'))).toEqual({
+      ...v1,
+      scratch: 'second edit',
+      schemaVersion: 2
+    })
+  })
+
+  it('round-trips the v2 fields', async () => {
+    const { svc, id } = await withNotesFile(v1)
+    const notes = await svc.readNotes(id)
+    notes.locations[0] = { ...notes.locations[0], icon: 'builtin:marsh', senses: 'reeds', chapterIds: ['ch'] }
+    notes.timeline[0] = { ...notes.timeline[0], when: 'year 0', chapterId: 'ch', characterIds: ['c1'] }
+    await svc.saveNotes(id, notes)
+    expect(await svc.readNotes(id)).toEqual({ ...notes, schemaVersion: 2 })
+  })
+
+  it('neither opens nor overwrites notes from a newer app version', async () => {
+    const newer = { ...v1, schemaVersion: 99 }
+    const { svc, id, file } = await withNotesFile(newer)
+    await expect(svc.readNotes(id)).rejects.toMatchObject({ code: 'NOTES_SCHEMA_TOO_NEW' })
+    await expect(svc.saveNotes(id, { ...v1, scratch: 'x' })).rejects.toMatchObject({
+      code: 'NOTES_SCHEMA_TOO_NEW'
+    })
+    expect(await fsp.readFile(file, 'utf8')).toBe(JSON.stringify(newer))
+  })
 })
 
 describe('markdown backup (M7)', () => {

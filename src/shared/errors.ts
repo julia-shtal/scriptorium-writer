@@ -14,6 +14,7 @@ export type AppErrorCode =
   | 'INVALID_INPUT' // caller passed a malformed argument
   | 'INVALID_DOC' // outgoing ProseMirror doc failed validation (never written)
   | 'CHAPTER_CORRUPT' // on-disk canon exists but cannot be parsed
+  | 'NOTES_SCHEMA_TOO_NEW' // notes were written by a newer app version — never opened or overwritten
   | 'READ_FAILED' // unexpected read failure
   | 'WRITE_FAILED' // unexpected write failure
   | 'EXPORT_FAILED' // library archive export failed (disk full / permission / unwritable path)

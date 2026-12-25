@@ -8,7 +8,8 @@
 
 export const STORY_SCHEMA_VERSION = 1
 export const CHAPTER_SCHEMA_VERSION = 1
-export const NOTES_SCHEMA_VERSION = 1
+/** v2: optional icons, chapter/character links and per-section fields on note entries. */
+export const NOTES_SCHEMA_VERSION = 2
 export const SETTINGS_SCHEMA_VERSION = 2
 
 /** Convenience bundle for anything that wants all versions at once. */
