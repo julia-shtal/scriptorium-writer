@@ -1156,6 +1156,7 @@ body {
   font-weight: 400;
 }
 .notes-panel {
+  container-type: inline-size;
   display: flex;
   flex-direction: column;
   gap: 16px;
@@ -1325,6 +1326,357 @@ body {
   color: #fbf6ea;
   background: var(--ink-heading);
 }
+/* A quiet text button inside a card, a postcard or a label. */
+.note-link {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 5px;
+  min-height: 34px;
+  padding: 0;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink-nav);
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+.note-link:hover {
+  color: var(--ink-heading);
+}
+
+/* Editor fields that only some sections have. */
+.note-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.note-field-label {
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  color: var(--ink-nav);
+}
+.note-editor .note-field input {
+  font-weight: 400;
+  color: var(--ink);
+}
+.icon-picker {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(76px, 1fr));
+  gap: 6px;
+}
+.icon-picker--places {
+  grid-template-columns: repeat(auto-fill, minmax(98px, 1fr));
+}
+.icon-picker button {
+  padding: 3px;
+  line-height: 0;
+  background: var(--page-bg);
+  border: 1px solid transparent;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.icon-picker button:hover {
+  border-color: var(--sidebar-border);
+}
+.icon-picker button[aria-pressed='true'] {
+  background: #f8e9c4;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+.icon-picker img {
+  width: 100%;
+  height: auto;
+}
+.chapter-picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  max-height: 190px;
+  overflow-y: auto;
+}
+.chapter-picker button {
+  min-height: 32px;
+  padding: 3px 12px;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  text-align: left;
+  color: var(--ink-nav);
+  background: var(--page-bg);
+  border: 1px solid var(--sidebar-border);
+  border-radius: 16px;
+  cursor: pointer;
+}
+.chapter-picker button[aria-pressed='true'] {
+  color: #fbf6ea;
+  background: var(--ink-heading);
+  border-color: var(--ink-heading);
+}
+
+/* Locations: postcards. Only the visible side is rendered; it swings in edge-on. */
+.postcards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(230px, 100%), 1fr));
+  align-items: start;
+  gap: 28px 26px;
+  padding: 6px 8px 12px;
+}
+.postcard {
+  display: flex;
+  aspect-ratio: 1 / 1.02; /* a minimum: a long note makes the back taller */
+  min-width: 0;
+  background: #fbf7ec;
+  border: 1px solid var(--sidebar-border);
+  border-radius: 4px;
+  box-shadow: 0 7px 16px color-mix(in srgb, var(--book-frame) 20%, transparent);
+  overflow-wrap: anywhere;
+}
+.postcard--turned {
+  animation: postcard-turn 0.28s ease-out;
+}
+@keyframes postcard-turn {
+  from {
+    transform: perspective(900px) rotateY(88deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .postcard--turned {
+    animation: none;
+  }
+}
+.postcard-front,
+.postcard-back {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 12px;
+  cursor: pointer;
+}
+.postcard-front {
+  align-items: center;
+  font: inherit;
+  color: inherit;
+  text-align: center;
+  background: none;
+  border: none;
+  border-radius: 4px;
+}
+.postcard-picture {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  align-self: stretch;
+  flex: 1;
+  min-height: 0;
+  background: #eadcbb;
+  border: 1px solid var(--accent);
+}
+.postcard-picture img {
+  width: 94%;
+  height: auto;
+}
+.postcard-greeting {
+  margin-top: 9px;
+  font-size: 13px;
+  font-style: italic;
+  color: var(--ink-nav);
+}
+.postcard-name {
+  max-width: 100%;
+  margin-top: 1px;
+  font-size: 21px;
+  line-height: 1.25;
+  color: var(--ink-heading);
+}
+.postcard-back {
+  gap: 8px;
+  padding: 14px 16px 6px;
+}
+.postcard-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+.postcard-title {
+  font-size: 17px;
+  color: var(--ink-heading);
+}
+.postcard-stamp {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  box-sizing: border-box;
+  min-width: 52px;
+  max-width: 84px;
+  min-height: 60px;
+  padding: 4px 6px;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  text-align: center;
+  color: var(--danger);
+  border: 3px dotted var(--accent);
+}
+.postcard-text {
+  flex: 1;
+  margin: 0;
+  min-height: 78px;
+  font-size: 14px;
+  line-height: 26px;
+  white-space: pre-wrap;
+  background: repeating-linear-gradient(transparent 0 25px, var(--rule) 25px 26px);
+}
+.postcard-senses {
+  margin: 0;
+  font-size: 13px;
+  font-style: italic;
+  color: var(--ink-nav);
+}
+.postcard-actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  cursor: auto;
+}
+
+/* World: the cabinet of curiosities, then a plain list of laws and customs. */
+.notes-group {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.notes-group + .notes-group {
+  margin-top: 14px;
+}
+.notes-group-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.notes-group-head h3 {
+  margin: 0;
+  font-size: 18px;
+  color: var(--ink-heading);
+}
+.cabinet {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 36%);
+  border: 1px solid var(--ink-heading);
+  border-radius: 6px;
+  background: var(--ink-heading);
+}
+.cabinet-shelves {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  align-content: start;
+  gap: 14px;
+  padding: 18px;
+  border-radius: 5px 0 0 5px;
+  box-shadow: inset 0 0 40px rgba(20, 12, 6, 0.55);
+}
+.cabinet-niche {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  padding: 14px 8px 10px;
+  font: inherit;
+  background: #e2d3b3;
+  border: none;
+  border-bottom: 8px solid var(--book-frame);
+  border-radius: 70px 70px 3px 3px;
+  box-shadow: inset 0 8px 18px rgba(58, 42, 29, 0.3);
+  cursor: pointer;
+}
+.cabinet-niche[aria-pressed='true'] {
+  background: #fbeec9;
+  box-shadow: 0 0 22px rgba(255, 220, 140, 0.6);
+}
+.cabinet-niche img {
+  width: 100%;
+  max-width: 130px;
+  height: auto;
+}
+.cabinet-plate {
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: 2px 9px;
+  font-size: 13px;
+  color: var(--ink);
+  background: #fbf7ec;
+  border: 1px solid var(--accent);
+  overflow-wrap: anywhere;
+}
+.cabinet-label {
+  min-width: 0;
+  padding: 22px;
+  background: var(--page-bg);
+  border-left: 5px solid var(--accent);
+  border-radius: 0 5px 5px 0;
+  overflow-wrap: anywhere;
+}
+/* Stays in view next to a cabinet taller than the window. */
+.cabinet-label-inner {
+  position: sticky;
+  top: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.cabinet-label h4 {
+  margin: 0;
+  font-size: 22px;
+  color: var(--ink-heading);
+}
+.cabinet-story {
+  margin: 0;
+  font-size: 15px;
+  font-style: italic;
+  line-height: 1.65;
+  white-space: pre-wrap;
+}
+.cabinet-fact {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding-top: 12px;
+  font-size: 14px;
+  border-top: 1px solid var(--sidebar-border);
+}
+/* The label is already a panel of its own, so the editor in it drops its card look. */
+.cabinet-label .note-editor {
+  padding: 0;
+  background: none;
+  border: none;
+  box-shadow: none;
+}
+.cabinet-label .icon-picker {
+  grid-template-columns: repeat(auto-fill, minmax(54px, 1fr));
+}
+.cabinet-label .note-editor input,
+.cabinet-label .note-editor textarea {
+  background: #fbf7ec;
+}
+@container (max-width: 660px) {
+  .cabinet {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .cabinet-shelves {
+    border-radius: 5px 5px 0 0;
+  }
+  .cabinet-label {
+    border-left: none;
+    border-top: 5px solid var(--accent);
+    border-radius: 0 0 5px 5px;
+  }
+}
+
 .notes-view button:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
@@ -1647,6 +1999,8 @@ fieldset.settings-field {
   .notes-tab,
   .notes-add,
   .note-card-more,
+  .note-link,
+  .chapter-picker button,
   .note-delete,
   .note-done {
     min-height: var(--touch-target);

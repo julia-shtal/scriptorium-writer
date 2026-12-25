@@ -5,6 +5,8 @@ import { useUiStore } from '@renderer/store/uiStore'
 import { useT } from '@renderer/i18n/useT'
 import type { NoteSection } from '@renderer/search/searchStory'
 import { CardSection } from './notes/CardSection'
+import { LocationsSection } from './notes/LocationsSection'
+import { WorldSection } from './notes/WorldSection'
 
 // Fixed Notes categories from the data model. The key is the persisted category key and
 // the stable `t.notes[key]` dictionary key — never the display string.
@@ -108,8 +110,12 @@ export function NotesView(): JSX.Element {
               update((n) => ({ ...n, scratch }))
             }}
           />
+        ) : // Keyed: an editor left open must not carry over to another section or story.
+        section === 'locations' ? (
+          <LocationsSection key={storyId} />
+        ) : section === 'world' ? (
+          <WorldSection key={storyId} />
         ) : (
-          // Keyed: an editor left open must not carry over to another section or story.
           <CardSection key={`${storyId}/${section}`} section={section} />
         )}
       </div>

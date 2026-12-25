@@ -9,9 +9,11 @@ const isBlank = (value: unknown): boolean =>
   (typeof value === 'string' && value.trim() === '') ||
   (Array.isArray(value) && value.length === 0)
 
-/** True when nothing but the id is filled in, in any field a section may add. */
+/** True when the writer has filled in nothing: the id and the kind come from the app. */
 export const isEmptyEntry = (entry: NoteEntry): boolean =>
-  Object.entries(entry).every(([field, value]) => field === 'id' || isBlank(value))
+  Object.entries(entry).every(
+    ([field, value]) => field === 'id' || field === 'kind' || isBlank(value)
+  )
 
 /** Replace the entry with the same id, or append it when it is new. */
 export function putEntry<K extends ListKey>(notes: Notes, key: K, entry: EntryOf<K>): Notes {

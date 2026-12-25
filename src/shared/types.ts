@@ -125,6 +125,11 @@ export interface LocationEntry extends NoteEntry {
 }
 
 export interface ObjectEntry extends NoteEntry {
+  /**
+   * Set for an object in the cabinet of curiosities. Without it the entry is a plain note
+   * (a law, a custom), which is what every v1 World entry is.
+   */
+  kind?: 'object'
   icon?: IconRef
   /** Free text: whose hands the object passed through. */
   owners?: string

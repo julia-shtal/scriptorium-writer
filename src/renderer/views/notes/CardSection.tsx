@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef, useState } from 'react'
+import { Fragment, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import { useT } from '@renderer/i18n/useT'
 import { useNotesStore } from '@renderer/store/notesStore'
 import type { NoteEntry } from '@shared/types'
@@ -49,37 +49,60 @@ function NoteCard({ entry, onOpen }: { entry: NoteEntry; onOpen: () => void }): 
   )
 }
 
-/** A notes section as a grid of index cards; the open one takes a full row. */
+/** Index cards; `editor` stands in, on a full row, for the entry being edited. */
+export function CardGrid<T extends NoteEntry>({
+  entries,
+  editingId,
+  editor,
+  onOpen
+}: {
+  entries: T[]
+  editingId: string | undefined
+  editor: ReactNode
+  onOpen: (entry: T) => void
+}): JSX.Element {
+  return (
+    <div className="notes-cards">
+      {entries.map((entry) =>
+        entry.id === editingId ? (
+          <Fragment key={entry.id}>{editor}</Fragment>
+        ) : (
+          <NoteCard key={entry.id} entry={entry} onOpen={() => onOpen(entry)} />
+        )
+      )}
+    </div>
+  )
+}
+
+/** A notes section that is nothing but a grid of index cards. */
 export function CardSection({ section }: { section: ListKey }): JSX.Element {
   const t = useT()
-  const list = useNotesStore((s) => s.notes?.[section]) as NoteEntry[] | undefined
-  const { editing, open, add, change, close, remove } = useEntryEditing(section)
-  const entries = list ?? []
-  // A new entry joins the list only once something is typed. Showing it as part of the same
-  // array keeps its editor mounted, and the cursor in place, at that moment.
-  const isDraft = editing !== null && !entries.some((x) => x.id === editing.id)
-  const shown = isDraft ? [...entries, editing] : entries
-
-  const editor = editing && (
-    <EntryEditor
-      key={editing.id}
-      entry={editing}
-      namePlaceholder={section === 'characters' ? t.notes.namePlaceholder : t.notes.titlePlaceholder}
-      onChange={change}
-      onClose={close}
-      onDelete={remove}
-    />
-  )
+  const entries = useNotesStore((s) => s.notes?.[section]) ?? []
+  const { editing, shown, open, add, change, close, remove } = useEntryEditing(section, entries)
 
   return (
     <>
-      <NotesAddButton onClick={add} />
+      <NotesAddButton label={t.notes.add} onClick={() => add()} />
       {shown.length === 0 && <p className="notes-empty">{t.notes.empty}</p>}
-      <div className="notes-cards">
-        {shown.map((entry) =>
-          entry.id === editing?.id ? editor : <NoteCard key={entry.id} entry={entry} onOpen={() => open(entry)} />
-        )}
-      </div>
+      <CardGrid
+        entries={shown}
+        editingId={editing?.id}
+        onOpen={open}
+        editor={
+          editing && (
+            <EntryEditor
+              key={editing.id}
+              entry={editing}
+              namePlaceholder={
+                section === 'characters' ? t.notes.namePlaceholder : t.notes.titlePlaceholder
+              }
+              onChange={change}
+              onClose={close}
+              onDelete={remove}
+            />
+          )
+        }
+      />
     </>
   )
 }

@@ -19,6 +19,8 @@ describe('isEmptyEntry', () => {
     expect(isEmptyEntry({ id: 'a', name: ' ', body: '\n' })).toBe(true)
     const location = { id: 'a', name: '', body: '', senses: '', chapterIds: [], icon: undefined }
     expect(isEmptyEntry(location)).toBe(true)
+    const object = { id: 'a', name: '', body: '', kind: 'object' }
+    expect(isEmptyEntry(object)).toBe(true)
   })
 
   it('is false when any field is filled, including section-specific ones', () => {

@@ -226,7 +226,27 @@ export const ru = {
     showLess: 'Свернуть',
     done: 'Готово',
     delete: 'Удалить',
-    deleteConfirm: 'Нажмите ещё раз, чтобы удалить'
+    deleteConfirm: 'Нажмите ещё раз, чтобы удалить',
+    edit: 'Изменить',
+    picture: 'Картинка',
+    seenIn: 'Встречается в главах',
+    chapterList: 'гл. {list}',
+    // Locations as postcards. The name stands on its own line under the greeting, so no
+    // greeting may need it declined.
+    turnOver: 'Перевернуть',
+    senses: 'Звуки и запахи',
+    greeting1: 'Привет отсюда',
+    greeting2: 'На долгую память',
+    greeting3: 'Жаль, что вас здесь нет',
+    greeting4: 'С наилучшими пожеланиями',
+    // World: the cabinet of curiosities and the plain list under it.
+    cabinet: 'Кабинет редкостей',
+    cabinetEmpty: 'На полках пока пусто. Добавьте предмет, который важен для истории.',
+    owners: 'Через чьи руки прошёл',
+    rules: 'Законы и обычаи',
+    rulesEmpty: 'Здесь живут правила вашего мира: законы, обычаи, всё, что не поставить на полку.',
+    moveToCabinet: 'Переложить на полку',
+    moveToRules: 'Переложить в «Законы и обычаи»'
   },
   // Built-in note pictures (views/notes/icons.ts), keyed by icon id.
   noteIcons: {
@@ -662,7 +682,24 @@ export const en: Dictionary = {
     showLess: 'Show less',
     done: 'Done',
     delete: 'Delete',
-    deleteConfirm: 'Tap again to delete'
+    deleteConfirm: 'Tap again to delete',
+    edit: 'Edit',
+    picture: 'Picture',
+    seenIn: 'Seen in chapters',
+    chapterList: 'ch. {list}',
+    turnOver: 'Turn over',
+    senses: 'Sounds and smells',
+    greeting1: 'Greetings from',
+    greeting2: 'A keepsake from',
+    greeting3: 'Wish you were at',
+    greeting4: 'With warm regards from',
+    cabinet: 'Cabinet of curiosities',
+    cabinetEmpty: 'The shelves are empty. Add an object that matters to the story.',
+    owners: 'Passed through',
+    rules: 'Laws and customs',
+    rulesEmpty: 'The rules of your world live here: laws, customs, anything that fits no shelf.',
+    moveToCabinet: 'Move to a shelf',
+    moveToRules: 'Move to “Laws and customs”'
   },
   noteIcons: {
     tower: 'Lighthouse',
