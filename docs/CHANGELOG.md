@@ -2,7 +2,7 @@
 
 Released versions, newest first. Dates are the release dates.
 
-## 1.8.0 — unreleased
+## 1.8.0 — 2026-12-25
 
 - Notes are redesigned and use the full window: characters are cards, locations are
   postcards that turn over, World is a cabinet of curiosities with a list of laws and
