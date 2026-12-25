@@ -207,6 +207,10 @@ export const ru = {
   notes: {
     noStory: 'Нет открытой работы.',
     loading: 'Загрузка заметок…',
+    loadFailed: 'Не удалось открыть заметки. Файл не изменён.',
+    loadTooNew:
+      'Заметки сохранены более новой версией приложения. Обновите приложение, чтобы их открыть.',
+    saveFailed: 'Не удалось сохранить заметки. Не закрывайте приложение: правки пока только в памяти.',
     characters: 'Персонажи',
     locations: 'Локации',
     world: 'Мир',
@@ -425,9 +429,9 @@ export const ru = {
       'Архив создан более новой версией приложения. Сначала обновите приложение.',
     importLibraryTooLarge: 'Архив слишком большой для импорта.',
     importLibraryFailed: 'Не удалось импортировать библиотеку.',
-    // The open chapter could not be saved, so nothing was imported.
+    // The open chapter or the notes could not be saved, so nothing was imported.
     importLibraryUnsaved:
-      'Не удалось сохранить открытую главу, поэтому импорт отменён. Сохраните главу и попробуйте снова.',
+      'Не удалось сохранить открытую главу или заметки, поэтому импорт отменён. Сохраните их и попробуйте снова.',
     // useExport per-format failures. `{ext}` is the target file extension (.docx/.md).
     exportChapterFailed: 'Не удалось экспортировать главу в {ext}.',
     exportStoryFailed: 'Не удалось экспортировать работу в {ext}.',
@@ -599,6 +603,9 @@ export const en: Dictionary = {
   notes: {
     noStory: 'No open work.',
     loading: 'Loading notes…',
+    loadFailed: 'Could not open the notes. The file was not changed.',
+    loadTooNew: 'These notes were saved by a newer app version. Update the app to open them.',
+    saveFailed: 'Could not save the notes. Keep the app open: your edits are only in memory.',
     characters: 'Characters',
     locations: 'Locations',
     world: 'World',
@@ -770,7 +777,7 @@ export const en: Dictionary = {
     importLibraryTooLarge: 'The archive is too large to import.',
     importLibraryFailed: 'Could not import the library.',
     importLibraryUnsaved:
-      'The open chapter could not be saved, so the import was canceled. Save the chapter and try again.',
+      'The open chapter or the notes could not be saved, so the import was canceled. Save them and try again.',
     exportChapterFailed: 'Could not export the chapter to {ext}.',
     exportStoryFailed: 'Could not export the work to {ext}.',
     openLibraryFailed: 'Could not open the library',

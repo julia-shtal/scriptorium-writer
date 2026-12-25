@@ -3,6 +3,7 @@ import type { LibraryImportResult } from '@shared/types'
 import { resetPlatform } from '@renderer/platform'
 import { setFakeApi } from '@renderer/test/fakePlatform'
 import { useEditorStore } from '@renderer/store/editorStore'
+import { useNotesStore } from '@renderer/store/notesStore'
 import { useStoryStore } from '@renderer/store/storyStore'
 import { useSettingsStore } from '@renderer/store/settingsStore'
 import { useUiStore } from '@renderer/store/uiStore'
@@ -64,6 +65,18 @@ describe('runLibraryImport', () => {
     expect(recoveries).toHaveLength(1)
     // Returned, not raised: RecoveryDialog must not open on top of the import result.
     expect(useUiStore.getState().recoveries).toEqual([])
+  })
+
+  it('refuses to import while notes could not be saved', async () => {
+    const apply = vi.fn()
+    const saveNotes = vi.fn(async () => {
+      throw new Error('disk full')
+    })
+    setFakeApi({ applyLibraryImport: apply, saveNotes })
+    useNotesStore.setState({ unsaved: { a: {} as never } })
+    await expect(runLibraryImport('imp', { a: 'replace' })).rejects.toBeInstanceOf(UnsavedChangesError)
+    expect(apply).not.toHaveBeenCalled()
+    useNotesStore.getState().forget('a')
   })
 
   it('refuses to import while the editor still holds unsaved prose', async () => {

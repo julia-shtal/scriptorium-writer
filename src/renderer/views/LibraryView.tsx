@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { IconBooks, IconTrash, IconPlus } from '@tabler/icons-react'
 import { useStoryStore } from '@renderer/store/storyStore'
+import { useNotesStore } from '@renderer/store/notesStore'
 import { useEditorStore } from '@renderer/store/editorStore'
 import { useUiStore } from '@renderer/store/uiStore'
 import { ConfirmDialog } from '@renderer/components/ConfirmDialog'
@@ -38,6 +39,7 @@ export function LibraryView(): JSX.Element {
   }
   const remove = async (id: string): Promise<void> => {
     await api().deleteStory(id)
+    useNotesStore.getState().forget(id)
     setConfirmId(null)
     // If we just deleted the story currently open in the editor, close it so the UI
     // doesn't keep showing a deleted story's chapters/history/editor.

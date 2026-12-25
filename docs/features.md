@@ -17,7 +17,7 @@ so the on-screen count equals what main computes on save.
 
 Manual Save and autosave share one `flush()` write path:
 a 2 s debounce, a 2 min dirty-interval, and lifecycle flushes (chapter switch, window
-blur, before quit). A main-process **quit guard** delays exit until the renderer confirms
+blur, page hidden, before quit). A main-process **quit guard** delays exit until the renderer confirms
 a final flush, or a 5 s safety timeout elapses. **Version History** opens the snapshot list
 for the current chapter — preview read-only, or restore (which snapshots the current state
 first). On startup, `scanLibrary()` flags any chapter whose canon is missing or won't parse
@@ -49,8 +49,9 @@ offline spellcheck works in packaged builds too.
 The sidebar drives a view router keyed on `uiStore.activeView`:
 **WORK** (Editor, Chapters, Story info, Version history, Notes, Search, Statistics) and
 **GENERAL** (Library, Settings). Chapters supports native HTML5 drag-to-reorder (no dependency). Notes
-is a per-story codex (characters / locations / world / timeline + scratchpad), saved
-debounced. Statistics shows totals, a per-chapter breakdown, and a daily writing streak
+is a per-story codex (characters / locations / world / timeline + scratchpad). `notesStore` is its
+only writer: a 500 ms debounce, plus the same lifecycle flushes as the editor; a failed save keeps
+the edits in memory, says so, and retries. Statistics shows totals, a per-chapter breakdown, and a daily writing streak
 (streak data in renderer `localStorage`, not part of the canon). Settings apply live via
 `settingsStore` — font, autosave interval, spellcheck languages (through an
 `applySpellLanguages` IPC), and **UI language (RU / EN)** all take effect without a restart.

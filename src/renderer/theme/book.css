@@ -1109,6 +1109,10 @@ body {
 }
 
 /* --- Notes view (M6) --- */
+.notes-error {
+  font-size: 13px;
+  color: var(--danger);
+}
 .notes-view {
   display: flex;
   flex-direction: column;
