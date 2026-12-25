@@ -16,11 +16,12 @@ import { fileURLToPath } from 'node:url'
 const HERE = dirname(fileURLToPath(import.meta.url))
 const DIST = resolve(process.argv[2] ?? join(HERE, '..', 'dist-web'))
 
-// Budgets, not measurements. Today the bundle is ~3.15 MB total with a ~1.56 MB largest asset,
+// Budgets, not measurements. Today the bundle is ~4.35 MB total (1.2 MB of it
+// the note pictures, shipped so they work offline) with a ~1.56 MB largest asset,
 // so the headroom here is deliberate: these are not meant to track growth line by line, they are
 // meant to fire when something changes *structurally* — a dependency pulled into the shell, a
 // chunk that stopped splitting, an unminified build slipping out. Move them only with a reason.
-const MAX_TOTAL_BYTES = 3.5e6
+const MAX_TOTAL_BYTES = 4.8e6
 const MAX_ASSET_BYTES = 1.8e6
 
 // The install prompt and the Android app list show manifest strings before the user has chosen
