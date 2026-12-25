@@ -9,7 +9,7 @@ export interface SearchMatch {
   kind: 'chapter' | 'note'
   /** Present when kind === 'chapter'; the chapter to open. */
   chapterId?: string
-  /** Present when kind === 'note'; used only for the row label (no deep-link). */
+  /** Present when kind === 'note'; labels the row and picks the Notes tab to open. */
   noteSection?: NoteSection
   noteEntryName?: string
   /** Row heading, e.g. the chapter title or "Персонажи · Иван". */

@@ -1,14 +1,50 @@
-import { useEffect } from 'react'
-import { IconPlus, IconTrash } from '@tabler/icons-react'
+import { useEffect, useRef, type KeyboardEvent } from 'react'
 import { useStoryStore } from '@renderer/store/storyStore'
 import { useNotesStore } from '@renderer/store/notesStore'
+import { useUiStore } from '@renderer/store/uiStore'
 import { useT } from '@renderer/i18n/useT'
-import type { NoteEntry } from '@shared/types'
+import type { NoteSection } from '@renderer/search/searchStory'
+import { CardSection } from './notes/CardSection'
 
-// Fixed Notes categories from the data model. `key` is the persisted category
-// key and the stable `t.notes[key]` dictionary key — never the display string.
-type ListKey = 'characters' | 'locations' | 'world' | 'timeline'
-const SECTION_KEYS: ListKey[] = ['characters', 'locations', 'world', 'timeline']
+// Fixed Notes categories from the data model. The key is the persisted category key and
+// the stable `t.notes[key]` dictionary key — never the display string.
+const SECTIONS: NoteSection[] = ['characters', 'locations', 'world', 'timeline', 'scratch']
+
+function SectionTabs({ counts }: { counts: Record<NoteSection, number> }): JSX.Element {
+  const t = useT()
+  const active = useUiStore((s) => s.notesSection)
+  const setActive = useUiStore((s) => s.setNotesSection)
+  const row = useRef<HTMLDivElement>(null)
+
+  const onKeyDown = (e: KeyboardEvent): void => {
+    const step = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0
+    if (step === 0) return
+    const next = (SECTIONS.indexOf(active) + step + SECTIONS.length) % SECTIONS.length
+    setActive(SECTIONS[next])
+    row.current?.querySelectorAll('button')[next]?.focus()
+  }
+
+  return (
+    <div ref={row} className="notes-tabs" role="tablist" aria-label={t.nav.notes} onKeyDown={onKeyDown}>
+      {SECTIONS.map((key) => (
+        <button
+          key={key}
+          type="button"
+          role="tab"
+          id={`notes-tab-${key}`}
+          aria-controls="notes-panel"
+          aria-selected={key === active}
+          tabIndex={key === active ? 0 : -1}
+          className="notes-tab"
+          onClick={() => setActive(key)}
+        >
+          {t.notes[key]}
+          {counts[key] > 0 && <span className="notes-tab-count">{counts[key]}</span>}
+        </button>
+      ))}
+    </div>
+  )
+}
 
 export function NotesView(): JSX.Element {
   const storyId = useStoryStore((s) => s.story?.id)
@@ -17,6 +53,7 @@ export function NotesView(): JSX.Element {
   const notes = useNotesStore((s) => s.notes)
   const loadError = useNotesStore((s) => s.loadError)
   const saveFailed = useNotesStore((s) => s.saveFailed)
+  const section = useUiStore((s) => s.notesSection)
   const { load, update, flush } = useNotesStore.getState()
 
   useEffect(() => {
@@ -25,11 +62,6 @@ export function NotesView(): JSX.Element {
     // Leaving the view or switching stories must not wait for the debounce.
     return () => void flush()
   }, [storyId, load, flush])
-
-  const setList = (key: ListKey, change: (list: NoteEntry[]) => NoteEntry[]): void =>
-    update((n) => ({ ...n, [key]: change(n[key]) }))
-  const setEntry = (key: ListKey, id: string, patch: Partial<NoteEntry>): void =>
-    setList(key, (list) => list.map((x) => (x.id === id ? { ...x, ...patch } : x)))
 
   if (!storyId) return <div style={{ padding: 34 }}>{t.notes.noStory}</div>
   if (loadedId === storyId && loadError) {
@@ -46,6 +78,14 @@ export function NotesView(): JSX.Element {
   }
   if (loadedId !== storyId || !notes) return <div style={{ padding: 34 }}>{t.notes.loading}</div>
 
+  const counts: Record<NoteSection, number> = {
+    characters: notes.characters.length,
+    locations: notes.locations.length,
+    world: notes.world.length,
+    timeline: notes.timeline.length,
+    scratch: 0
+  }
+
   return (
     <div className="notes-view">
       {saveFailed && (
@@ -56,52 +96,23 @@ export function NotesView(): JSX.Element {
           </button>
         </div>
       )}
-      {SECTION_KEYS.map((key) => (
-        <section key={key} className="notes-section">
-          <div className="notes-section-head">
-            <h3>{t.notes[key]}</h3>
-            <button
-              className="linkish"
-              onClick={() => setList(key, (l) => [...l, { id: crypto.randomUUID(), name: '', body: '' }])}
-            >
-              <IconPlus size={15} /> {t.notes.add}
-            </button>
-          </div>
-          {notes[key].map((entry) => (
-            <div key={entry.id} className="notes-entry">
-              <input
-                placeholder={t.notes.namePlaceholder}
-                value={entry.name}
-                onChange={(e) => setEntry(key, entry.id, { name: e.target.value })}
-              />
-              <textarea
-                placeholder={t.notes.bodyPlaceholder}
-                rows={2}
-                value={entry.body}
-                onChange={(e) => setEntry(key, entry.id, { body: e.target.value })}
-              />
-              <button
-                className="linkish"
-                onClick={() => setList(key, (l) => l.filter((x) => x.id !== entry.id))}
-              >
-                <IconTrash size={15} />
-              </button>
-            </div>
-          ))}
-        </section>
-      ))}
-      <section className="notes-section">
-        <h3>{t.notes.scratch}</h3>
-        <textarea
-          className="notes-scratch"
-          rows={8}
-          value={notes.scratch}
-          onChange={(e) => {
-            const scratch = e.target.value
-            update((n) => ({ ...n, scratch }))
-          }}
-        />
-      </section>
+      <SectionTabs counts={counts} />
+      <div id="notes-panel" className="notes-panel" role="tabpanel" aria-labelledby={`notes-tab-${section}`}>
+        {section === 'scratch' ? (
+          <textarea
+            className="notes-scratch"
+            aria-label={t.notes.scratch}
+            value={notes.scratch}
+            onChange={(e) => {
+              const scratch = e.target.value
+              update((n) => ({ ...n, scratch }))
+            }}
+          />
+        ) : (
+          // Keyed: an editor left open must not carry over to another section or story.
+          <CardSection key={`${storyId}/${section}`} section={section} />
+        )}
+      </div>
     </div>
   )
 }

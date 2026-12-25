@@ -217,8 +217,16 @@ export const ru = {
     timeline: 'Хронология',
     scratch: 'Черновик',
     add: 'добавить',
+    empty: 'Пока пусто.',
+    unnamed: 'Без названия',
     namePlaceholder: 'Имя',
-    bodyPlaceholder: 'Заметка'
+    titlePlaceholder: 'Название',
+    bodyPlaceholder: 'Заметка',
+    showMore: 'Показать всё',
+    showLess: 'Свернуть',
+    done: 'Готово',
+    delete: 'Удалить',
+    deleteConfirm: 'Нажмите ещё раз, чтобы удалить'
   },
   // Statistics view (StatisticsView.tsx). Chrome only — chapter titles rendered
   // in the per-chapter list are author content and never routed here.
@@ -612,8 +620,16 @@ export const en: Dictionary = {
     timeline: 'Timeline',
     scratch: 'Scratch',
     add: 'add',
+    empty: 'Nothing here yet.',
+    unnamed: 'Untitled',
     namePlaceholder: 'Name',
-    bodyPlaceholder: 'Note'
+    titlePlaceholder: 'Title',
+    bodyPlaceholder: 'Note',
+    showMore: 'Show more',
+    showLess: 'Show less',
+    done: 'Done',
+    delete: 'Delete',
+    deleteConfirm: 'Tap again to delete'
   },
   statistics: {
     heading: 'Statistics',

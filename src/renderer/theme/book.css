@@ -1108,7 +1108,7 @@ body {
   border-color: var(--accent);
 }
 
-/* --- Notes view (M6) --- */
+/* --- Notes view (tabs, index cards, shared editor) --- */
 .notes-error {
   font-size: 13px;
   color: var(--danger);
@@ -1116,73 +1116,218 @@ body {
 .notes-view {
   display: flex;
   flex-direction: column;
-  gap: 22px;
+  gap: 20px;
+  flex: 1;
   padding: 24px 28px;
-  max-width: 640px;
+  box-sizing: border-box;
   color: var(--ink);
 }
-.notes-section {
+.notes-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 6px;
+  border-bottom: 2px solid var(--accent);
+}
+.notes-tab {
+  min-height: 40px;
+  padding: 0 16px;
+  font: inherit;
+  font-size: 15px;
+  color: var(--ink-nav);
+  background: var(--sidebar-bg);
+  border: 1px solid var(--sidebar-border);
+  border-bottom: none;
+  border-radius: 7px 7px 0 0;
+  cursor: pointer;
+}
+.notes-tab:hover {
+  color: var(--ink-heading);
+}
+.notes-tab[aria-selected='true'] {
+  font-weight: 700;
+  color: #fbf6ea;
+  background: var(--ink-heading);
+  border-color: var(--ink-heading);
+}
+.notes-tab-count {
+  margin-left: 7px;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 400;
+}
+.notes-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  flex: 1;
+}
+.notes-add {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-end;
+  gap: 5px;
+  min-height: 36px;
+  padding: 0 16px;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  color: var(--ink-nav);
+  background: transparent;
+  border: 1px solid var(--accent);
+  border-radius: 22px;
+  cursor: pointer;
+}
+.notes-add:hover {
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+}
+.notes-empty {
+  margin: 0;
+  font-style: italic;
+  color: var(--ink-nav);
+}
+.notes-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(250px, 100%), 1fr));
+  align-items: start; /* an expanded card must not stretch its neighbours */
+  gap: 16px;
+}
+.note-card,
+.note-editor {
+  background: #fbf7ec;
+  border: 1px solid var(--sidebar-border);
+  border-radius: 5px;
+  box-shadow: 0 2px 4px color-mix(in srgb, var(--book-frame) 14%, transparent);
+  overflow-wrap: anywhere;
+}
+.note-card:hover {
+  border-color: var(--accent);
+}
+.note-card-open {
+  display: block;
+  width: 100%;
+  padding: 0;
+  font: inherit;
+  text-align: left;
+  color: inherit;
+  background: none;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+.note-card-name {
+  display: block;
+  padding: 11px 14px;
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--ink-heading);
+  border-bottom: 1px solid var(--sidebar-border);
+}
+.note-card-name--unnamed {
+  font-weight: 400;
+  font-style: italic;
+  color: var(--ink-nav);
+}
+.note-card-body {
+  display: block;
+  min-height: 1.6em;
+  margin: 11px 14px 13px;
+  font-size: 14px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+}
+.note-card-body--clamped {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  overflow: hidden;
+}
+.note-card-more {
+  min-height: 34px;
+  margin: -8px 0 4px;
+  padding: 0 14px;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink-nav);
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+.note-editor {
+  grid-column: 1 / -1;
   display: flex;
   flex-direction: column;
   gap: 10px;
-}
-.notes-section h3 {
-  margin: 0;
-  font-size: 15px;
-  font-weight: 600;
-  color: var(--ink-heading);
-}
-.notes-section-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-.notes-entry {
-  display: flex;
-  align-items: flex-start;
-  gap: 8px;
-  padding: 10px 0;
-  border-top: 1px solid var(--rule);
-}
-.notes-entry input,
-.notes-entry textarea {
-  font-family: var(--font-serif);
-  font-size: 14px;
-  color: var(--ink);
-  background: var(--page-bg);
-  border: 1px solid var(--rule);
-  border-radius: 5px;
-  padding: 7px 9px;
-  box-sizing: border-box;
-}
-.notes-entry input {
-  flex: 0 0 160px;
-}
-.notes-entry textarea {
-  flex: 1;
-  min-width: 0;
-  resize: vertical;
-}
-.notes-entry input:focus,
-.notes-entry textarea:focus {
-  outline: none;
+  padding: 14px;
   border-color: var(--accent);
+  box-shadow: 0 6px 16px color-mix(in srgb, var(--book-frame) 18%, transparent);
+  scroll-margin: 20px;
 }
+.note-editor input,
+.note-editor textarea,
 .notes-scratch {
   width: 100%;
   box-sizing: border-box;
+  padding: 9px 11px;
   font-family: var(--font-serif);
-  font-size: 14px;
+  font-size: 15px;
+  line-height: 1.6;
   color: var(--ink);
   background: var(--page-bg);
-  border: 1px solid var(--rule);
+  border: 1px solid var(--sidebar-border);
   border-radius: 5px;
-  padding: 9px 11px;
+}
+.note-editor input {
+  font-weight: 700;
+  color: var(--ink-heading);
+}
+.note-editor textarea {
+  max-height: 50vh;
+  resize: none;
+}
+.notes-scratch {
+  flex: 1;
+  min-height: 320px;
   resize: vertical;
 }
+.note-editor input:focus,
+.note-editor textarea:focus,
 .notes-scratch:focus {
   outline: none;
   border-color: var(--accent);
+}
+.note-editor-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.note-delete,
+.note-done {
+  min-height: 36px;
+  padding: 0 16px;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  border: 1px solid transparent;
+  border-radius: 22px;
+  cursor: pointer;
+}
+.note-delete {
+  margin-left: -16px;
+  color: var(--danger);
+  background: none;
+}
+.note-delete--armed {
+  margin-left: 0;
+  color: #fbf6ea;
+  background: var(--danger);
+}
+.note-done {
+  color: #fbf6ea;
+  background: var(--ink-heading);
+}
+.notes-view button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 
 /* --- Statistics view (M6) --- */
@@ -1475,9 +1620,7 @@ fieldset.settings-field {
   .chapters-open,
   .chapters-export,
   .chapters-row .linkish,
-  .library-card > .linkish,
-  .notes-section-head .linkish,
-  .notes-entry .linkish {
+  .library-card > .linkish {
     position: relative;
   }
   .toolbar-btn::after,
@@ -1488,9 +1631,7 @@ fieldset.settings-field {
   .chapters-open::after,
   .chapters-export::after,
   .chapters-row .linkish::after,
-  .library-card > .linkish::after,
-  .notes-section-head .linkish::after,
-  .notes-entry .linkish::after {
+  .library-card > .linkish::after {
     content: '';
     position: absolute;
     top: 50%;
@@ -1500,6 +1641,15 @@ fieldset.settings-field {
     min-width: var(--touch-target);
     min-height: var(--touch-target);
     transform: translate(-50%, -50%);
+  }
+
+  /* Notes controls are text buttons with room to grow, so they simply get taller. */
+  .notes-tab,
+  .notes-add,
+  .note-card-more,
+  .note-delete,
+  .note-done {
+    min-height: var(--touch-target);
   }
 
   /* Bare <svg> icon buttons (chapter-head): pad the hit box, cancel the space with an

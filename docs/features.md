@@ -49,7 +49,8 @@ offline spellcheck works in packaged builds too.
 The sidebar drives a view router keyed on `uiStore.activeView`:
 **WORK** (Editor, Chapters, Story info, Version history, Notes, Search, Statistics) and
 **GENERAL** (Library, Settings). Chapters supports native HTML5 drag-to-reorder (no dependency). Notes
-is a per-story codex (characters / locations / world / timeline + scratchpad). `notesStore` is its
+is a per-story codex, one tab per section (characters / locations / world / timeline + scratchpad).
+Entries are index cards; one opens at a time in a shared editor (`views/notes/`). `notesStore` is its
 only writer: a 500 ms debounce, plus the same lifecycle flushes as the editor; a failed save keeps
 the edits in memory, says so, and retries. Statistics shows totals, a per-chapter breakdown, and a daily writing streak
 (streak data in renderer `localStorage`, not part of the canon). Settings apply live via
@@ -111,7 +112,7 @@ blanking results. Matching is literal, case-insensitive substring over the same 
 text-walker word count uses (`extractPlainText`), so the two always agree on "the text";
 results are one row per source with an occurrence count and a context snippet. Clicking a
 chapter result opens it in the editor and seeds the Find bar so the matches highlight
-in place; a notes result lands on the Notes view.
+in place; a notes result lands on its tab of the Notes view.
 
 ## Import and export (.docx / .md)
 
