@@ -95,9 +95,9 @@ Per-feature detail: [docs/features.md](docs/features.md).
 
 | Platform | Status | How it ships |
 | --- | --- | --- |
-| Windows 10/11 | Released — 1.6.0 | [Installer](../../releases/latest), auto-update |
-| Browser / PWA | Released — 1.6.0 | [Open the app](https://julia-shtal.github.io/scriptorium-writer/), installable |
-| Android tablet | Beta — 1.6.0 | [Sideloaded APK](../../releases/latest), updated by hand |
+| Windows 10/11 | Released — 1.8.0 | [Installer](../../releases/latest), auto-update |
+| Browser / PWA | Released — 1.8.0 | [Open the app](https://julia-shtal.github.io/scriptorium-writer/), installable |
+| Android tablet | Beta — 1.8.0 | [Sideloaded APK](../../releases/latest), updated by hand |
 
 Detail: [docs/web-pwa.md](docs/web-pwa.md) and [docs/android.md](docs/android.md).
 
