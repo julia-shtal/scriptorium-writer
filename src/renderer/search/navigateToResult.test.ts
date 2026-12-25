@@ -8,6 +8,7 @@ const snippet: Snippet = { before: '', match: 'x', after: '', truncatedStart: fa
 const deps = () => ({
   openChapter: vi.fn(async () => {}),
   setActiveView: vi.fn(),
+  setNotesSection: vi.fn(),
   setFindQuery: vi.fn(),
   setFindOpen: vi.fn()
 })
@@ -23,11 +24,12 @@ describe('navigateToResult', () => {
     expect(d.setActiveView).toHaveBeenCalledWith('editor')
   })
 
-  it('sends a note result to the notes view without opening a chapter', async () => {
+  it('sends a note result to its tab of the notes view without opening a chapter', async () => {
     const d = deps()
-    const m: SearchMatch = { kind: 'note', noteSection: 'characters', label: 'Персонажи · Иван', count: 1, snippet }
+    const m: SearchMatch = { kind: 'note', noteSection: 'world', label: 'Мир · Иван', count: 1, snippet }
     await navigateToResult(m, 's1', 'иван', d)
     expect(d.setActiveView).toHaveBeenCalledWith('notes')
+    expect(d.setNotesSection).toHaveBeenCalledWith('world')
     expect(d.openChapter).not.toHaveBeenCalled()
   })
 })

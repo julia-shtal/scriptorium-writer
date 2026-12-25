@@ -1108,77 +1108,723 @@ body {
   border-color: var(--accent);
 }
 
-/* --- Notes view (M6) --- */
+/* --- Notes view (tabs, index cards, shared editor) --- */
+.notes-error {
+  font-size: 13px;
+  color: var(--danger);
+}
 .notes-view {
   display: flex;
   flex-direction: column;
-  gap: 22px;
+  gap: 20px;
+  flex: 1;
   padding: 24px 28px;
-  max-width: 640px;
+  box-sizing: border-box;
   color: var(--ink);
 }
-.notes-section {
+.notes-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 6px;
+  border-bottom: 2px solid var(--accent);
+}
+.notes-tab {
+  min-height: 40px;
+  padding: 0 16px;
+  font: inherit;
+  font-size: 15px;
+  color: var(--ink-nav);
+  background: var(--sidebar-bg);
+  border: 1px solid var(--sidebar-border);
+  border-bottom: none;
+  border-radius: 7px 7px 0 0;
+  cursor: pointer;
+}
+.notes-tab:hover {
+  color: var(--ink-heading);
+}
+.notes-tab[aria-selected='true'] {
+  font-weight: 700;
+  color: #fbf6ea;
+  background: var(--ink-heading);
+  border-color: var(--ink-heading);
+}
+.notes-tab-count {
+  margin-left: 7px;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 400;
+}
+.notes-panel {
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  flex: 1;
+}
+.notes-add {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-end;
+  gap: 5px;
+  min-height: 36px;
+  padding: 0 16px;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  color: var(--ink-nav);
+  background: transparent;
+  border: 1px solid var(--accent);
+  border-radius: 22px;
+  cursor: pointer;
+}
+.notes-add:hover {
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+}
+.notes-empty {
+  margin: 0;
+  font-style: italic;
+  color: var(--ink-nav);
+}
+.notes-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(250px, 100%), 1fr));
+  align-items: start; /* an expanded card must not stretch its neighbours */
+  gap: 16px;
+}
+.note-card,
+.note-editor {
+  background: #fbf7ec;
+  border: 1px solid var(--sidebar-border);
+  border-radius: 5px;
+  box-shadow: 0 2px 4px color-mix(in srgb, var(--book-frame) 14%, transparent);
+  overflow-wrap: anywhere;
+}
+.note-card:hover {
+  border-color: var(--accent);
+}
+.note-card-open {
+  display: block;
+  width: 100%;
+  padding: 0;
+  font: inherit;
+  text-align: left;
+  color: inherit;
+  background: none;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+.note-card-name {
+  display: block;
+  padding: 11px 14px;
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--ink-heading);
+  border-bottom: 1px solid var(--sidebar-border);
+}
+.note-card-name--unnamed {
+  font-weight: 400;
+  font-style: italic;
+  color: var(--ink-nav);
+}
+.note-card-body {
+  display: block;
+  min-height: 1.6em;
+  margin: 11px 14px 13px;
+  font-size: 14px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+}
+.note-card-body--clamped {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  overflow: hidden;
+}
+.note-card-more {
+  min-height: 34px;
+  margin: -8px 0 4px;
+  padding: 0 14px;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink-nav);
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+.note-editor {
+  grid-column: 1 / -1;
   display: flex;
   flex-direction: column;
   gap: 10px;
-}
-.notes-section h3 {
-  margin: 0;
-  font-size: 15px;
-  font-weight: 600;
-  color: var(--ink-heading);
-}
-.notes-section-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-.notes-entry {
-  display: flex;
-  align-items: flex-start;
-  gap: 8px;
-  padding: 10px 0;
-  border-top: 1px solid var(--rule);
-}
-.notes-entry input,
-.notes-entry textarea {
-  font-family: var(--font-serif);
-  font-size: 14px;
-  color: var(--ink);
-  background: var(--page-bg);
-  border: 1px solid var(--rule);
-  border-radius: 5px;
-  padding: 7px 9px;
-  box-sizing: border-box;
-}
-.notes-entry input {
-  flex: 0 0 160px;
-}
-.notes-entry textarea {
-  flex: 1;
-  min-width: 0;
-  resize: vertical;
-}
-.notes-entry input:focus,
-.notes-entry textarea:focus {
-  outline: none;
+  padding: 14px;
   border-color: var(--accent);
+  box-shadow: 0 6px 16px color-mix(in srgb, var(--book-frame) 18%, transparent);
+  scroll-margin: 20px;
 }
+.note-editor input,
+.note-editor textarea,
 .notes-scratch {
   width: 100%;
   box-sizing: border-box;
+  padding: 9px 11px;
   font-family: var(--font-serif);
-  font-size: 14px;
+  font-size: 15px;
+  line-height: 1.6;
   color: var(--ink);
   background: var(--page-bg);
-  border: 1px solid var(--rule);
+  border: 1px solid var(--sidebar-border);
   border-radius: 5px;
-  padding: 9px 11px;
+}
+.note-editor input {
+  font-weight: 700;
+  color: var(--ink-heading);
+}
+.note-editor textarea {
+  max-height: 50vh;
+  resize: none;
+}
+.notes-scratch {
+  flex: 1;
+  min-height: 320px;
   resize: vertical;
 }
+.note-editor input:focus,
+.note-editor textarea:focus,
 .notes-scratch:focus {
   outline: none;
   border-color: var(--accent);
+}
+.note-editor-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.note-delete,
+.note-done {
+  min-height: 36px;
+  padding: 0 16px;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  border: 1px solid transparent;
+  border-radius: 22px;
+  cursor: pointer;
+}
+.note-delete {
+  margin-left: -16px;
+  color: var(--danger);
+  background: none;
+}
+.note-delete--armed {
+  margin-left: 0;
+  color: #fbf6ea;
+  background: var(--danger);
+}
+.note-done {
+  color: #fbf6ea;
+  background: var(--ink-heading);
+}
+/* A quiet text button inside a card, a postcard or a label. */
+.note-link {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 5px;
+  min-height: 34px;
+  padding: 0;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink-nav);
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+.note-link:hover {
+  color: var(--ink-heading);
+}
+
+/* Editor fields that only some sections have. */
+.note-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.note-field-label {
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  color: var(--ink-nav);
+}
+.note-editor .note-field input {
+  font-weight: 400;
+  color: var(--ink);
+}
+.icon-picker {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(76px, 1fr));
+  gap: 6px;
+}
+.icon-picker--places {
+  grid-template-columns: repeat(auto-fill, minmax(98px, 1fr));
+}
+.icon-picker button {
+  padding: 3px;
+  line-height: 0;
+  background: var(--page-bg);
+  border: 1px solid transparent;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.icon-picker button:hover {
+  border-color: var(--sidebar-border);
+}
+.icon-picker button[aria-pressed='true'] {
+  background: #f8e9c4;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+.icon-picker img {
+  width: 100%;
+  height: auto;
+}
+.note-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  max-height: 190px;
+  overflow-y: auto;
+}
+.note-chips button {
+  min-height: 32px;
+  padding: 3px 12px;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  text-align: left;
+  color: var(--ink-nav);
+  background: var(--page-bg);
+  border: 1px solid var(--sidebar-border);
+  border-radius: 16px;
+  cursor: pointer;
+}
+.note-chips button[aria-pressed='true'] {
+  color: #fbf6ea;
+  background: var(--ink-heading);
+  border-color: var(--ink-heading);
+}
+
+/* Locations: postcards. Only the visible side is rendered; it swings in edge-on. */
+.postcards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(230px, 100%), 1fr));
+  align-items: start;
+  gap: 28px 26px;
+  padding: 6px 8px 12px;
+}
+.postcard {
+  display: flex;
+  aspect-ratio: 1 / 1.02; /* a minimum: a long note makes the back taller */
+  min-width: 0;
+  background: #fbf7ec;
+  border: 1px solid var(--sidebar-border);
+  border-radius: 4px;
+  box-shadow: 0 7px 16px color-mix(in srgb, var(--book-frame) 20%, transparent);
+  overflow-wrap: anywhere;
+}
+.postcard--turned {
+  animation: postcard-turn 0.28s ease-out;
+}
+@keyframes postcard-turn {
+  from {
+    transform: perspective(900px) rotateY(88deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .postcard--turned {
+    animation: none;
+  }
+}
+.postcard-front,
+.postcard-back {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 12px;
+  cursor: pointer;
+}
+.postcard-front {
+  align-items: center;
+  font: inherit;
+  color: inherit;
+  text-align: center;
+  background: none;
+  border: none;
+  border-radius: 4px;
+}
+.postcard-picture {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  align-self: stretch;
+  flex: 1;
+  min-height: 0;
+  background: #eadcbb;
+  border: 1px solid var(--accent);
+}
+.postcard-picture img {
+  width: 94%;
+  height: auto;
+}
+.postcard-greeting {
+  margin-top: 9px;
+  font-size: 13px;
+  font-style: italic;
+  color: var(--ink-nav);
+}
+.postcard-name {
+  max-width: 100%;
+  margin-top: 1px;
+  font-size: 21px;
+  line-height: 1.25;
+  color: var(--ink-heading);
+}
+.postcard-back {
+  gap: 8px;
+  padding: 14px 16px 6px;
+}
+.postcard-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+.postcard-title {
+  font-size: 17px;
+  color: var(--ink-heading);
+}
+.postcard-stamp {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  box-sizing: border-box;
+  min-width: 52px;
+  max-width: 84px;
+  min-height: 60px;
+  padding: 4px 6px;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  text-align: center;
+  color: var(--danger);
+  border: 3px dotted var(--accent);
+}
+.postcard-text {
+  flex: 1;
+  margin: 0;
+  min-height: 78px;
+  font-size: 14px;
+  line-height: 26px;
+  white-space: pre-wrap;
+  background: repeating-linear-gradient(transparent 0 25px, var(--rule) 25px 26px);
+}
+.postcard-senses {
+  margin: 0;
+  font-size: 13px;
+  font-style: italic;
+  color: var(--ink-nav);
+}
+.postcard-actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  cursor: auto;
+}
+
+/* World: the cabinet of curiosities, then a plain list of laws and customs. */
+.notes-group {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.notes-group + .notes-group {
+  margin-top: 14px;
+}
+.notes-group-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.notes-group-head h3 {
+  margin: 0;
+  font-size: 18px;
+  color: var(--ink-heading);
+}
+.cabinet {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 36%);
+  border: 1px solid var(--ink-heading);
+  border-radius: 6px;
+  background: var(--ink-heading);
+}
+.cabinet-shelves {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  align-content: start;
+  gap: 14px;
+  padding: 18px;
+  border-radius: 5px 0 0 5px;
+  box-shadow: inset 0 0 40px rgba(20, 12, 6, 0.55);
+}
+.cabinet-niche {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  padding: 14px 8px 10px;
+  font: inherit;
+  background: #e2d3b3;
+  border: none;
+  border-bottom: 8px solid var(--book-frame);
+  border-radius: 70px 70px 3px 3px;
+  box-shadow: inset 0 8px 18px rgba(58, 42, 29, 0.3);
+  cursor: pointer;
+}
+.cabinet-niche[aria-pressed='true'] {
+  background: #fbeec9;
+  box-shadow: 0 0 22px rgba(255, 220, 140, 0.6);
+}
+.cabinet-niche img {
+  width: 100%;
+  max-width: 130px;
+  height: auto;
+}
+.cabinet-plate {
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: 2px 9px;
+  font-size: 13px;
+  color: var(--ink);
+  background: #fbf7ec;
+  border: 1px solid var(--accent);
+  overflow-wrap: anywhere;
+}
+.cabinet-label {
+  min-width: 0;
+  padding: 22px;
+  background: var(--page-bg);
+  border-left: 5px solid var(--accent);
+  border-radius: 0 5px 5px 0;
+  overflow-wrap: anywhere;
+}
+/* Stays in view next to a cabinet taller than the window. */
+.cabinet-label-inner {
+  position: sticky;
+  top: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.cabinet-label h4 {
+  margin: 0;
+  font-size: 22px;
+  color: var(--ink-heading);
+}
+.cabinet-story {
+  margin: 0;
+  font-size: 15px;
+  font-style: italic;
+  line-height: 1.65;
+  white-space: pre-wrap;
+}
+.cabinet-fact {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding-top: 12px;
+  font-size: 14px;
+  border-top: 1px solid var(--sidebar-border);
+}
+/* The label is already a panel of its own, so the editor in it drops its card look. */
+.cabinet-label .note-editor {
+  padding: 0;
+  background: none;
+  border: none;
+  box-shadow: none;
+}
+.cabinet-label .icon-picker {
+  grid-template-columns: repeat(auto-fill, minmax(54px, 1fr));
+}
+.cabinet-label .note-editor input,
+.cabinet-label .note-editor textarea {
+  background: #fbf7ec;
+}
+@container (max-width: 660px) {
+  .cabinet {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .cabinet-shelves {
+    border-radius: 5px 5px 0 0;
+  }
+  .cabinet-label {
+    border-left: none;
+    border-top: 5px solid var(--accent);
+    border-radius: 0 0 5px 5px;
+  }
+}
+
+/* Timeline: threads. */
+.order-switch {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.order-switch button,
+.threads-legend button {
+  min-height: 36px;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  color: var(--ink-nav);
+  background: none;
+  cursor: pointer;
+}
+.order-switch button {
+  padding: 0 16px;
+  border: 1px solid var(--accent);
+  border-radius: 22px;
+}
+.order-switch button[aria-pressed='true'] {
+  color: #fbf6ea;
+  background: var(--ink-heading);
+  border-color: var(--ink-heading);
+}
+.threads {
+  overflow-x: auto;
+  background: #fbf7ec;
+  border: 1px solid var(--sidebar-border);
+  border-radius: 6px;
+}
+.threads-canvas {
+  position: relative;
+}
+.threads-canvas > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.threads-canvas path,
+.threads-legend path {
+  fill: none;
+  stroke-width: 3.5;
+  stroke-linecap: round;
+}
+/* Zero-size anchor at the knot; the ring and the label hang off it, both tappable. */
+.thread-knot {
+  position: absolute;
+  width: 0;
+  height: 0;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+  transition: left 0.3s ease, top 0.3s ease;
+}
+.thread-knot::before {
+  content: '';
+  position: absolute;
+  top: -15px;
+  left: -15px;
+  width: 30px;
+  height: 30px;
+  box-sizing: border-box;
+  background: #fbf7ec;
+  border: 4px solid var(--accent);
+  border-radius: 50%;
+}
+.thread-knot:hover::before {
+  background: #f8e9c4;
+}
+.thread-knot[aria-pressed='true']::before {
+  background: var(--ink-heading);
+}
+.notes-view .thread-knot:focus-visible {
+  outline: none;
+}
+.thread-knot:focus-visible::before {
+  outline: 2px solid var(--ink-heading);
+  outline-offset: 2px;
+}
+.thread-knot-label {
+  position: absolute;
+  bottom: 15px;
+  left: -84px;
+  display: flex;
+  flex-direction: column;
+  width: 168px;
+  padding-bottom: 5px;
+  line-height: 1.2;
+  text-align: center;
+  overflow-wrap: anywhere;
+  /* A thread may pass behind the words. */
+  text-shadow: 0 0 3px #fbf7ec, 0 0 3px #fbf7ec, 0 0 4px #fbf7ec, 0 0 5px #fbf7ec, 0 0 6px #fbf7ec;
+}
+.thread-knot-label strong {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  font-size: 14px;
+  color: var(--ink-heading);
+}
+.thread-knot-label span {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  color: var(--ink-nav);
+}
+.threads-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+}
+.threads-legend button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 4px;
+  color: var(--ink);
+  border: none;
+}
+.threads-legend button[aria-pressed='false'] {
+  color: var(--ink-nav);
+  text-decoration: line-through;
+}
+.threads-legend button[aria-pressed='false'] svg {
+  opacity: 0.3;
+}
+.thread-move {
+  display: flex;
+  gap: 24px;
+}
+.note-link:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+@media (prefers-reduced-motion: reduce) {
+  .thread-knot {
+    transition: none;
+  }
+}
+
+.notes-view button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 
 /* --- Statistics view (M6) --- */
@@ -1471,9 +2117,7 @@ fieldset.settings-field {
   .chapters-open,
   .chapters-export,
   .chapters-row .linkish,
-  .library-card > .linkish,
-  .notes-section-head .linkish,
-  .notes-entry .linkish {
+  .library-card > .linkish {
     position: relative;
   }
   .toolbar-btn::after,
@@ -1484,9 +2128,7 @@ fieldset.settings-field {
   .chapters-open::after,
   .chapters-export::after,
   .chapters-row .linkish::after,
-  .library-card > .linkish::after,
-  .notes-section-head .linkish::after,
-  .notes-entry .linkish::after {
+  .library-card > .linkish::after {
     content: '';
     position: absolute;
     top: 50%;
@@ -1496,6 +2138,19 @@ fieldset.settings-field {
     min-width: var(--touch-target);
     min-height: var(--touch-target);
     transform: translate(-50%, -50%);
+  }
+
+  /* Notes controls are text buttons with room to grow, so they simply get taller. */
+  .notes-tab,
+  .notes-add,
+  .note-card-more,
+  .note-link,
+  .note-chips button,
+  .order-switch button,
+  .threads-legend button,
+  .note-delete,
+  .note-done {
+    min-height: var(--touch-target);
   }
 
   /* Bare <svg> icon buttons (chapter-head): pad the hit box, cancel the space with an

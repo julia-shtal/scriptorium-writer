@@ -153,7 +153,7 @@ export default defineConfig({
         // (all storage is OPFS), so there is intentionally NO runtimeCaching — do not
         // add a network-first strategy for requests that never happen.
         // No `json` on purpose: version.json (emitVersionJson above) must stay out of the precache.
-        globPatterns: ['**/*.{js,css,html,woff2,png,svg,ico,webmanifest}'],
+        globPatterns: ['**/*.{js,css,html,woff2,png,webp,svg,ico,webmanifest}'],
         // library-archive is `archiver`, reached only by the dynamic import at
         // file-service.ts:654. The web Platform answers exportLibrary with UNSUPPORTED
         // before that line runs, so the chunk is unreachable — but the glob above would

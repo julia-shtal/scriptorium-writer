@@ -48,7 +48,7 @@ import {
   SETTINGS_SCHEMA_VERSION,
   STORY_SCHEMA_VERSION
 } from '@shared/schema'
-import { AppError } from '@shared/errors'
+import { AppError, isAppError } from '@shared/errors'
 import { atomicWriteFile } from './atomic-write'
 import { buildLibraryManifest, isExcludedFromExport, manifestJson } from './library-manifest'
 import { filesEqual, parseLibraryArchive, storyLastModified, type ParsedArchive } from './library-import'
@@ -615,8 +615,11 @@ export class FileService {
     const path = layout.notesFile(root, storyId)
     try {
       const raw = await this.fs.readFile(path)
-      return { ...emptyNotes(), ...(JSON.parse(raw) as Partial<Notes>) }
+      const parsed = JSON.parse(raw) as Partial<Notes>
+      assertNotesReadable(parsed, storyId)
+      return { ...emptyNotes(), ...parsed }
     } catch (err) {
+      if (isAppError(err)) throw err
       if (isNotFound(err)) {
         const notes = emptyNotes()
         await atomicWriteFile(this.fs, path, pretty(notes))
@@ -629,8 +632,34 @@ export class FileService {
   async saveNotes(storyId: string, notes: Notes): Promise<void> {
     const root = await this.getLibraryRoot()
     await this.readStoryAt(root, storyId)
+    await this.guardExistingNotes(root, storyId)
     const next: Notes = { ...notes, schemaVersion: NOTES_SCHEMA_VERSION }
     await atomicWriteFile(this.fs, layout.notesFile(root, storyId), pretty(next))
+  }
+
+  /**
+   * Runs before every notes write: refuses to overwrite a file from a newer app version,
+   * and copies a v1 file aside once, before v2 replaces it. A failed copy fails the save,
+   * so the v1 file is never replaced without its backup.
+   */
+  private async guardExistingNotes(root: string, storyId: string): Promise<void> {
+    let raw: string
+    try {
+      raw = await this.fs.readFile(layout.notesFile(root, storyId))
+    } catch (err) {
+      if (isNotFound(err)) return
+      throw new AppError('READ_FAILED', `failed to read notes for "${storyId}"`, { cause: err })
+    }
+    let existing: Partial<Notes> | null
+    try {
+      existing = JSON.parse(raw) as Partial<Notes> | null
+    } catch {
+      return // damaged on disk: the notes held in memory are the better copy
+    }
+    assertNotesReadable(existing, storyId)
+    if ((existing?.schemaVersion ?? 1) > 1) return
+    const backup = layout.notesV1Backup(root, storyId)
+    if (!(await exists(this.fs, backup))) await atomicWriteFile(this.fs, backup, raw)
   }
 
   // ── Startup scan / recovery ─────────────────────────────────────────────────
@@ -1065,6 +1094,15 @@ export class FileService {
 
 function emptyDoc(): ProseMirrorJSON {
   return { type: 'doc', content: [{ type: 'paragraph' }] }
+}
+
+function assertNotesReadable(notes: Partial<Notes> | null, storyId: string): void {
+  if ((notes?.schemaVersion ?? 1) > NOTES_SCHEMA_VERSION) {
+    throw new AppError(
+      'NOTES_SCHEMA_TOO_NEW',
+      `notes for "${storyId}" were saved by a newer app version`
+    )
+  }
 }
 
 function emptyNotes(): Notes {

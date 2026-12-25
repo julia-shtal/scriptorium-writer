@@ -47,6 +47,7 @@ export function SearchView(): JSX.Element {
     void navigateToResult(m, story.id, submitted, {
       openChapter: useEditorStore.getState().openChapter,
       setActiveView: useUiStore.getState().setActiveView,
+      setNotesSection: useUiStore.getState().setNotesSection,
       setFindQuery: useUiStore.getState().setFindQuery,
       setFindOpen: useUiStore.getState().setFindOpen
     })

@@ -7,6 +7,7 @@
 import type { ChapterRecovery, ImportDecision, LibraryImportResult } from '@shared/types'
 import { api } from '@renderer/platform'
 import { useEditorStore } from '@renderer/store/editorStore'
+import { useNotesStore } from '@renderer/store/notesStore'
 import { useStoryStore } from '@renderer/store/storyStore'
 
 export interface LibraryImportOutcome {
@@ -15,7 +16,7 @@ export interface LibraryImportOutcome {
   recoveries: ChapterRecovery[]
 }
 
-/** Thrown before anything is written when the open chapter could not be saved. */
+/** Thrown before anything is written when the open chapter or the notes could not be saved. */
 export class UnsavedChangesError extends Error {
   constructor() {
     super('unsaved changes could not be saved; import canceled')
@@ -59,9 +60,15 @@ export async function runLibraryImport(
   decisions: Record<string, ImportDecision>
 ): Promise<LibraryImportOutcome> {
   await useEditorStore.getState().flush()
-  // flush() swallows save errors and leaves `dirty` set; importing on top of prose that did
+  await useNotesStore.getState().flush()
+  // flush() swallows save errors and leaves `dirty`/`unsaved` set; importing on top of prose that did
   // not reach disk is exactly what the reliability rules forbid.
-  if (useEditorStore.getState().dirty) throw new UnsavedChangesError()
+  if (
+    useEditorStore.getState().dirty ||
+    Object.keys(useNotesStore.getState().unsaved).length > 0
+  ) {
+    throw new UnsavedChangesError()
+  }
 
   // The two stores can disagree: the story store may show one story (or none) while the
   // editor still holds a chapter of another. Check both; if either sits on a story that is

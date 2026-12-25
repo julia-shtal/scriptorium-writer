@@ -11,7 +11,7 @@ describe('buildLibraryManifest', () => {
       appVersion: APP_VERSION,
       exportedAt: '2026-11-09T11:40:00.000Z',
       platform: 'web',
-      schema: { story: 1, chapter: 1, notes: 1 }
+      schema: { story: 1, chapter: 1, notes: 2 }
     })
   })
 })

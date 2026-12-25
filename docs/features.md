@@ -17,7 +17,7 @@ so the on-screen count equals what main computes on save.
 
 Manual Save and autosave share one `flush()` write path:
 a 2 s debounce, a 2 min dirty-interval, and lifecycle flushes (chapter switch, window
-blur, before quit). A main-process **quit guard** delays exit until the renderer confirms
+blur, page hidden, before quit). A main-process **quit guard** delays exit until the renderer confirms
 a final flush, or a 5 s safety timeout elapses. **Version History** opens the snapshot list
 for the current chapter — preview read-only, or restore (which snapshots the current state
 first). On startup, `scanLibrary()` flags any chapter whose canon is missing or won't parse
@@ -49,8 +49,14 @@ offline spellcheck works in packaged builds too.
 The sidebar drives a view router keyed on `uiStore.activeView`:
 **WORK** (Editor, Chapters, Story info, Version history, Notes, Search, Statistics) and
 **GENERAL** (Library, Settings). Chapters supports native HTML5 drag-to-reorder (no dependency). Notes
-is a per-story codex (characters / locations / world / timeline + scratchpad), saved
-debounced. Statistics shows totals, a per-chapter breakdown, and a daily writing streak
+is a per-story codex, one tab per section (characters / locations / world / timeline + scratchpad).
+Characters are index cards, locations are postcards that turn over, the timeline is a diagram with
+a thread per character (laid out in `threads.ts`; story order or chapter order), and World is a
+cabinet of objects plus a list of laws and customs (one persisted list, told apart by `kind`). One
+entry opens at a time in a shared editor (`views/notes/`). Pictures are built in and stored as
+`builtin:<id>`; an unknown id shows a default and is kept. `notesStore` is its
+only writer: a 500 ms debounce, plus the same lifecycle flushes as the editor; a failed save keeps
+the edits in memory, says so, and retries. Statistics shows totals, a per-chapter breakdown, and a daily writing streak
 (streak data in renderer `localStorage`, not part of the canon). Settings apply live via
 `settingsStore` — font, autosave interval, spellcheck languages (through an
 `applySpellLanguages` IPC), and **UI language (RU / EN)** all take effect without a restart.
@@ -110,7 +116,7 @@ blanking results. Matching is literal, case-insensitive substring over the same 
 text-walker word count uses (`extractPlainText`), so the two always agree on "the text";
 results are one row per source with an occurrence count and a context snippet. Clicking a
 chapter result opens it in the editor and seeds the Find bar so the matches highlight
-in place; a notes result lands on the Notes view.
+in place; a notes result lands on its tab of the Notes view.
 
 ## Import and export (.docx / .md)
 

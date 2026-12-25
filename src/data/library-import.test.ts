@@ -299,9 +299,16 @@ describe('parseLibraryArchive — more story validation', () => {
   it('flags a notes file from a newer schema', () => {
     const files = {
       ...validStory('a'),
-      'stories/a/notes/notes.json': json({ schemaVersion: 2 })
+      'stories/a/notes/notes.json': json({ schemaVersion: 3 })
     }
     expect(parseLibraryArchive(zipSync(files)).stories[0]!.invalidReason).toBe('notesSchemaTooNew')
+  })
+
+  it('carries the one-time v1 notes backup along with the story', () => {
+    const files = { ...validStory('a'), 'stories/a/notes/notes.v1.bak.json': json({ schemaVersion: 1 }) }
+    const [parsed] = parseLibraryArchive(zipSync(files)).stories
+    expect(parsed!.invalidReason).toBeUndefined()
+    expect(parsed!.files.has('notes/notes.v1.bak.json')).toBe(true)
   })
 
   it('flags a chapter that parses but whose doc is not a ProseMirror doc', () => {

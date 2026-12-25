@@ -97,6 +97,7 @@ Scriptorium-Writer/               ← library root (libraryPath)
           2026-07-09T10-15-00-123Z.json   ← per-chapter snapshots (pruned to a cap)
       notes/
         notes.json
+        notes.v1.bak.json         ← one-time copy of schema-v1 notes, made before the first v2 write
   .trash/                         ← soft-deleted stories/chapters land here
   .import-tmp/                    ← library-import staging; transient, wiped at startup
 ```
@@ -162,7 +163,7 @@ that story Invalid.
    the others; the result is shown as a failure, not a success, when any story failed.
 
 The renderer side (`src/renderer/import/library-import-flow.ts`, `ImportLibraryDialog`)
-first saves the open chapter through the same path as quit-flush and refuses to import if
+first saves the open chapter and the notes, as quit-flush does, and refuses to import if
 that save fails. A replaced story that is open is closed before the apply and reopened
 after. Afterwards the library is re-scanned, so a chapter whose file was missing in the
 archive is offered for restore from version history in the recovery dialog.

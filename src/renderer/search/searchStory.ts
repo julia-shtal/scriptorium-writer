@@ -1,4 +1,4 @@
-import type { Story } from '@shared/types'
+import type { EventEntry, LocationEntry, ObjectEntry, Story } from '@shared/types'
 import { extractPlainText } from '@shared/doc-text'
 import { api } from '@renderer/platform'
 import { makeSnippet, type Snippet } from './snippet'
@@ -9,7 +9,7 @@ export interface SearchMatch {
   kind: 'chapter' | 'note'
   /** Present when kind === 'chapter'; the chapter to open. */
   chapterId?: string
-  /** Present when kind === 'note'; used only for the row label (no deep-link). */
+  /** Present when kind === 'note'; labels the row and picks the Notes tab to open. */
   noteSection?: NoteSection
   noteEntryName?: string
   /** Row heading, e.g. the chapter title or "Персонажи · Иван". */
@@ -116,8 +116,10 @@ export async function searchStory(
     }
     for (const section of ['characters', 'locations', 'world', 'timeline'] as const) {
       for (const entry of notes[section]) {
-        // Search name + body together so a hit in either surfaces the entry.
-        pushField(section, entry.name || undefined, `${entry.name} ${entry.body}`)
+        // Search all of an entry's text together so a hit anywhere surfaces the entry.
+        const { name, body, senses, owners, when } = entry as LocationEntry & ObjectEntry & EventEntry
+        const text = [name, body, senses, owners, when].filter(Boolean).join(' ')
+        pushField(section, name || undefined, text)
       }
     }
     if (notes.scratch) pushField('scratch', undefined, notes.scratch)

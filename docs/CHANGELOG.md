@@ -2,6 +2,18 @@
 
 Released versions, newest first. Dates are the release dates.
 
+## 1.8.0 — unreleased
+
+- Notes are redesigned and use the full window: characters are cards, locations are
+  postcards that turn over, World is a cabinet of curiosities with a list of laws and
+  customs, and the timeline shows a thread for every character.
+- 30 built-in watercolor pictures for places and objects, available offline.
+- Search results from notes open the right tab, and the new fields are searched too.
+- Fixed: text typed in Notes could be lost if the app was closed before leaving the field.
+  Notes now save as you type, and a failed save is shown and retried.
+- Notes changed in this version do not import into 1.7.0 or older, so update every device
+  before moving a library. The first change keeps a copy of the old notes next to them.
+
 ## 1.7.0 — 2026-11-19
 
 - Settings → "Import library…" (Windows, web, Android) restores or merges a library `.zip`

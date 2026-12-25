@@ -92,6 +92,9 @@ export const layout = {
     join(root, 'stories', storyId, 'notes'),
   notesFile: (root: string, storyId: string): string =>
     join(root, 'stories', storyId, 'notes', 'notes.json'),
+  /** The last v1 notes, copied once before the first v2 write. Never overwritten. */
+  notesV1Backup: (root: string, storyId: string): string =>
+    join(root, 'stories', storyId, 'notes', 'notes.v1.bak.json'),
   trashDir: (root: string): string => join(root, '.trash'),
   /** Import staging (M31). At the root, not in stories/, so a crashed run never looks like a story. */
   importTmpDir: (root: string): string => join(root, IMPORT_TMP_NAME)
